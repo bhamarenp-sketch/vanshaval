@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="mr"><head><meta charset="utf-8">
+<title>भामरे वंशावळ</title>
+<meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;700&family=Yatra+One&display=swap">
+<style>
+:root{color-scheme:light;--wall:#8f3420;--deep:#6d2415;--lime:#fff;--ink:#2a120a;--hal:#ffc933;--leaf:#1f5a37;--leaf2:#2d7547}
+:root[data-theme=dark]{--wall:#5e2114;--deep:#43160c;--leaf:#17442a;--leaf2:#225a37}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--wall:#5e2114;--deep:#43160c;--leaf:#17442a;--leaf2:#225a37}}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--wall);color:var(--lime);font:17px/1.55 Mukta,"Noto Sans Devanagari",sans-serif;overflow-x:clip}
+h1,h2{font-family:"Yatra One",Mukta,serif;font-weight:400;line-height:1.2;margin:0}
+button,input,select{font:inherit;font-size:16px;min-height:44px;border-radius:8px;border:0;padding:6px 14px}
+button{cursor:pointer;background:var(--deep);color:#fff}button.go{background:var(--hal);color:var(--ink);font-weight:700}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--hal);outline-offset:2px}
+.in{max-width:1240px;margin:auto;padding-inline:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{padding-block:20px 12px}h1{font-size:clamp(32px,6vw,48px)}header p{margin:2px 0 12px}
+.bar{display:flex;flex-wrap:wrap;gap:8px}.bar input{flex:1 1 170px;background:#fff;color:var(--ink)}
+body:not(.ad) .ao,body:not(.ed) .eo{display:none!important}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-block:10px 4px}.chips button{flex:none}.chips [aria-pressed=true]{background:#fff;color:var(--ink);font-weight:700}
+</style>
+<header class="in"><h1>भामरे वंशावळ</h1><p>फोफीर, ता. बागलाण (सटाणा), जि. नाशिक. <span id="how"></span></p>
+<div class="bar"><input id="find" type="search" placeholder="नाव शोधा" aria-label="नाव शोधा"><button id="anc" class="go ao">आधीचा पूर्वज जोडा</button><button id="undo" class="eo" disabled>मागे घ्या</button><button id="mob" class="ao">मोबाईल नंबर</button><button id="png" hidden>फोटो सेव्ह करा</button></div>
+<nav class="chips" id="chips" aria-label="शाखा"></nav></header>
+<style>
+#stage{position:relative;height:clamp(440px,74vh,900px);overflow:hidden;background:var(--deep);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#world{position:absolute;left:0;top:0;transform-origin:0 0}#world svg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.card{position:absolute;background:#fff;color:var(--ink);text-align:left;padding:5px 12px;border-radius:9px;line-height:1.3;box-shadow:0 4px 0 #0004;min-height:0;overflow:hidden}
+.card b{display:block;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.card span{display:block;font-size:14px;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card img{position:absolute;left:6px;top:6px;width:56px;height:72px;object-fit:cover;border-radius:5px;background:#d9c9c0}.card.ph{padding-left:72px}
+.card.f{background:#ffe9a8}.card.big{text-align:center}.card.big b{font:700 23px/1.45 Mukta}
+.card.hit{outline:5px solid var(--hal)}
+#zoom{position:absolute;right:12px;bottom:12px;display:flex;gap:6px}#zoom button{min-width:44px;background:#fff;color:var(--ink);font-weight:700}
+#msg{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:24px;pointer-events:none}#msg:empty{display:none}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#fff;color:var(--ink);padding:10px 18px;border-radius:9px;box-shadow:0 4px 18px #0007;z-index:9;max-width:90vw}#toast:empty{display:none}
+</style>
+<div id="stage"><div id="world"></div><div id="msg">वंशावळ उघडत आहे…</div><div id="zoom"><button id="zo" aria-label="लहान करा">−</button><button id="zi" aria-label="मोठं करा">+</button><button id="fit">पूर्ण झाड</button></div></div>
+<div id="toast" role="status"></div>
+<style>
+.low{padding-block:32px 48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:36px}
+.low h2{font-size:28px;margin-bottom:8px}.low a{color:var(--hal)}.low li{margin-bottom:12px}.low ul,.low ol{padding-left:22px;margin:8px 0}
+#chk button{padding:0;min-height:44px;background:none;text-decoration:underline;text-align:left;color:var(--hal)}
+</style>
+<style>
+#ms{padding-top:32px}#ms h2{font-size:28px}#ms p{max-width:70ch;margin:4px 0 12px}#mq{width:100%;max-width:420px;background:#fff;color:var(--ink)}
+#ml{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:10px;margin-top:12px}
+#grp{background:var(--hal);color:var(--ink)}
+#ml div{background:#fff;color:var(--ink);border-radius:9px;padding:10px 12px;display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;align-items:center}#ml b,#ml small,#ml input{grid-column:1/-1;line-height:1.3}#ml small{font-size:14px;margin-top:-4px}
+#ml input{width:100%;border:1.5px solid #a58a80;background:#fff;color:var(--ink)}#ml a{justify-content:center;text-align:center;line-height:1.25;background:var(--hal);color:var(--ink)}#ml a:not([href]){background:#e6dcd7;color:#6b5a53}#ml .sent{background:var(--leaf);color:#fff}
+</style>
+<section class="in ao" id="ms"><h2>मोबाईल नंबर आणि एडिट लिंक</h2><p>नंबर टाका आणि "एडिट लिंक पाठवा" दाबा. WhatsApp वर त्या व्यक्तीची स्वतःची लिंक तयार उघडेल; Send तुम्ही दाबायचं. त्या लिंकवरून ती व्यक्ती स्वतःचं कुटुंब थेट बदलू शकते. नंबर बदलला की जुनी लिंक बंद होते.</p>
+<p><a class="btn go" id="grp" target="_blank" rel="noopener" href="https://wa.me/">ग्रुपवर फक्त पाहण्याची लिंक पाठवा</a></p><input type="search" id="mq" placeholder="यादीत नाव शोधा" aria-label="यादीत नाव शोधा"><div id="ml"></div></section>
+<footer class="in" id="foot"><form id="kf"><label for="kc">मुख्य एडिटर कोड</label><div class="bar"><input id="kc" type="password" autocomplete="off"><button>उघडा</button></div></form></footer><style>#foot{padding-block:32px 48px}#kf{max-width:420px}body.ed #kf{display:none}#ml a{grid-column:1/-1}</style>
+<style>
+dialog{border:0;border-radius:14px;background:#fff;color:var(--ink);width:min(460px,calc(100vw - 24px));max-height:92vh;overflow:auto;padding:20px}dialog::backdrop{background:#200a05cc}
+dialog h2{font-size:26px;margin-bottom:10px}dialog label{display:block;margin-bottom:10px;font-weight:500}dialog input:not([type=checkbox]),dialog select{display:block;width:100%;border:1.5px solid #a58a80;background:#fff;color:var(--ink)}
+dialog .c{display:flex;align-items:center;gap:10px;min-height:44px;margin:0}dialog .c input{width:22px;min-height:22px;accent-color:var(--leaf)}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.row button{background:#f0dfd8;color:var(--ink)}.row .go{background:var(--hal)}.btn{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border-radius:8px;color:var(--ink);font-weight:700;text-decoration:none}.pic{display:flex;gap:14px;margin-bottom:12px}.pic img{width:84px;height:108px;object-fit:cover;border-radius:8px;flex:none}.pic p{margin:0;font-size:15px}textarea{width:100%;font:inherit;font-size:16px;border:1.5px solid #a58a80;border-radius:8px;padding:10px;background:#fff;color:var(--ink)}.row .del{color:#a01818}
+</style>
+<dialog id="dlg" aria-labelledby="dt"><form id="frm"><h2 id="dt"></h2>
+<label>नाव<input id="f-name" required maxlength="60" autocomplete="off"></label>
+<div class="pic"><img id="p-img" alt="" hidden><div><b>पासपोर्ट फोटो</b><p class="eo" id="p-st">चेहरा मधोमध असलेला फोटो निवडा.</p><div class="row eo"><button type="button" id="p-pick">फोटो निवडा</button><button type="button" id="p-del">फोटो काढा</button></div><input type="file" id="f-photo" accept="image/*" hidden></div></div>
+<label>पती / पत्नीचं नाव<input id="f-spouse" maxlength="60" autocomplete="off"></label>
+<label>सासरवाडीचं / सासरचं गाव<input id="f-village" maxlength="60" autocomplete="off"></label>
+<label>इतर माहिती (टीप)<input id="f-note" maxlength="80" autocomplete="off"></label>
+<div class="two"><label>नातं<select id="f-kind"><option value="">माहीत नाही</option><option value="m">मुलगा</option><option value="f">मुलगी</option></select></label><label class="eo">भावंडांतील क्रम<input id="f-order" type="number" min="1" max="50"></label></div>
+<label class="ao">वडील / आई (शाखा बदलण्यासाठी)<select id="f-parent"></select></label>
+<label class="c ao"><input type="checkbox" id="f-split">मुलांच्या शाखा शेजारी-शेजारी दाखवा</label>
+<div class="row"><button class="go" id="save">सेव्ह करा</button><button type="button" id="cancel">रद्द करा</button></div>
+<div class="row" id="more"><button type="button" id="addc">मूल जोडा</button><button type="button" id="adds">भाऊ / बहीण जोडा</button><button type="button" id="del" class="del">नाव काढा</button></div></form></dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i),stage=$('stage'),world=$('world'),NS='http://www.w3.org/2000/svg';
+let K='',admin=false,own=new Set(),dels=new Set(),base='',can=false,live=false,assets=null,pic='',P={},pos={},box={w:1,h:1},view={x:0,y:0,s:1},db=null,cur=null,undo=[],first=true,focusId='',hits=[],loaded=false,timer;
+const say=t=>{($('dlg').open?$('dlg'):document.body).append($('toast'));$('toast').textContent=t;clearTimeout(timer);timer=setTimeout(()=>$('toast').textContent='',3500)};
+const kids=id=>Object.values(P).filter(p=>(p.parent||'')===id).sort((a,b)=>(a.order||0)-(b.order||0)||a.name.localeCompare(b.name));
+const roots=()=>Object.values(P).filter(p=>!p.parent||!P[p.parent]).sort((a,b)=>(a.order||0)-(b.order||0));
+const under=(id,s=new Set())=>{if(s.has(id))return s;s.add(id);kids(id).forEach(k=>under(k.id,s));return s};
+const wide=p=>!!p.split||kids(p.id).some(wide);
+const subs=p=>[p.spouse&&(p.kind==='f'?'पती: ':p.kind==='m'?'पत्नी: ':'जोडीदार: ')+p.spouse,p.village&&(p.kind==='f'?'सासर: ':'सासरवाडी: ')+p.village,p.note].filter(Boolean);
+const tall=(p,b)=>Math.max(b+20*subs(p).length,p.photo?84:0),src=i=>/^data:image\/jpeg;base64,[\w+\/=]+$/.test(i||'')?i:'';
+function layout(){
+  pos={};const W=232,IN=28;
+  const list=(p,x,y)=>{const h=tall(p,40);pos[p.id]={x,y,w:W,h};let b=y+h,r=x+W;for(const k of kids(p.id)){const q=list(k,x+IN,b+14);b=q.b;r=Math.max(r,q.r)}return{b,r}};
+  const tree=(p,x,y)=>{
+    if(!wide(p))return list(p,x,y);
+    const h=tall(p,52),w=270;let cx=x,b=y+h;const ks=kids(p.id);
+    for(const k of ks){const q=tree(k,cx,y+h+84);cx=q.r+34;b=Math.max(b,q.b)}
+    let r=Math.max(cx-34,x+w);const c=ks.map(k=>pos[k.id].x+pos[k.id].w/2),m=c.length?(c[0]+c[c.length-1])/2:x+w/2;
+    pos[p.id]={x:Math.max(x,m-w/2),y,w,h,big:true};r=Math.max(r,pos[p.id].x+w);return{b,r}};
+  let x=60,b=0;for(const r of roots()){const q=tree(r,x,70);x=q.r+60;b=Math.max(b,q.b)}
+  box={w:x,h:b+60};
+}
+function shapes(){ // झाडाची पानं, पारंब्या: SVG आणि फोटो दोन्हींसाठी
+  const bigs=Object.values(pos).filter(p=>p.big),leaf=[],line=[];
+  if(bigs.length){const y1=Math.max(...bigs.map(p=>p.y+p.h)),y0=40,n=Math.max(6,Math.round(box.w/170));
+    for(let i=0;i<=n;i++){const t=i/n,e=Math.sin(Math.PI*t);leaf.push([box.w*t,y0+(y1-y0)*(.62-.3*e),130,70+70*e,i%2])}
+    for(let i=0;i<n;i++){const t=(i+.5)/n;leaf.push([box.w*t,y0+(y1-y0)*.35,120,90*Math.sin(Math.PI*t)+30,2])}}
+  for(const p of Object.values(P)){const a=pos[p.parent],c=pos[p.id];if(!a||!c)continue;
+    if(a.big){const x=a.x+a.w/2,y=a.y+a.h,X=c.x+c.w/2,m=(y+c.y)/2;line.push([`M${x} ${y-4}C${x} ${m+10} ${X} ${m-10} ${X} ${c.y+4}`,9])}
+    else{const x=a.x+13,y=c.y+c.h/2;line.push([`M${x} ${a.y+a.h-2}V${y-10}Q${x} ${y} ${x+10} ${y}H${c.x+3}`,4])}}
+  return{leaf,line};
+}
+const col=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function draw(){
+  layout();const s=shapes(),svg=document.createElementNS(NS,'svg');svg.setAttribute('width',box.w);svg.setAttribute('height',box.h);
+  const el=(n,a)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);svg.append(e)};
+  s.leaf.forEach(([cx,cy,rx,ry,k])=>el('ellipse',{cx,cy,rx,ry,fill:k===1?'var(--leaf2)':'var(--leaf)'}));
+  s.line.forEach(([d,w])=>el('path',{d,fill:'none',stroke:'#f3d9b8','stroke-width':w,'stroke-linecap':'round'}));
+  world.replaceChildren(svg);
+  const order=[],walk=p=>{order.push(p);kids(p.id).forEach(walk)};roots().forEach(walk);
+  for(const p of order){const q=pos[p.id],b=document.createElement('button');b.className='card'+(q.big?' big':'')+(p.kind==='f'?' f':'')+(hits.includes(p.id)?' hit':'');
+    b.style.cssText=`left:${q.x}px;top:${q.y}px;width:${q.w}px;height:${q.h}px`;const n=document.createElement('b');n.textContent=p.name;b.append(n);
+    if(src(p.photo)){b.classList.add('ph');const m=new Image();m.alt='';m.draggable=false;m.src=src(p.photo);m.onerror=()=>m.style.opacity=0;b.append(m)}
+    subs(p).forEach(t=>{const e=document.createElement('span');e.textContent=t;b.append(e)});
+    b.onclick=()=>{if(!moved)edit(p)};b.onfocus=()=>{stage.scrollLeft=stage.scrollTop=0};world.append(b)}
+  let top=roots()[0];while(top&&kids(top.id).length===1)top=kids(top.id)[0];const br=top?kids(top.id).flatMap(p=>[p,...(p.split?kids(p.id):[])]):[];
+  $('chips').replaceChildren(...[{id:'',name:'सर्व'},...br].map(p=>{const b=document.createElement('button');b.textContent=p.name;b.setAttribute('aria-pressed',p.id===focusId);b.onclick=()=>{focusId=p.id;draw();fit()};return b}));
+  $('msg').textContent=order.length||!loaded?'':'अजून एकही नाव नाही. "आधीचा पूर्वज जोडा" दाबून सुरुवात करा.';
+}
+const put=()=>world.style.transform=`translate(${view.x}px,${view.y}px) scale(${view.s})`;
+function fit(ids){
+  const set=ids||(focusId&&P[focusId]?[...under(focusId)]:null),W=stage.clientWidth,H=stage.clientHeight;let a=[0,0,box.w,box.h];
+  if(set){const q=set.map(i=>pos[i]).filter(Boolean);if(q.length)a=[Math.min(...q.map(p=>p.x))-16,Math.min(...q.map(p=>p.y))-50,Math.max(...q.map(p=>p.x+p.w))+16,Math.max(...q.map(p=>p.y+p.h))+66]}
+  const w=a[2]-a[0],h=a[3]-a[1],s=Math.min(1.25,W/w,Math.max(H/h,set?.7:0));
+  const fp=!ids&&pos[focusId];if(fp&&s<.6){const z=.7;view={s:z,x:W/2-(fp.x+fp.w/2)*z,y:30-fp.y*z};put();return}
+  view={s,x:(W-w*s)/2-a[0]*s,y:Math.max(0,(H-h*s)/2)-a[1]*s};put();
+}
+const zoom=(f,cx=stage.clientWidth/2,cy=stage.clientHeight/2)=>{const s=Math.min(2.5,Math.max(.12,view.s*f)),k=s/view.s;view={s,x:cx-(cx-view.x)*k,y:cy-(cy-view.y)*k};put()};
+let moved=false,pts=new Map(),start=null;
+stage.addEventListener('pointerdown',e=>{if(e.target.closest('#zoom'))return;if(!pts.size){moved=false;start=[e.clientX,e.clientY]}pts.set(e.pointerId,[e.clientX,e.clientY])});
+addEventListener('pointermove',e=>{const o=pts.get(e.pointerId);if(!o)return;const n=[e.clientX,e.clientY],r=stage.getBoundingClientRect();
+  if(!moved&&pts.size===1&&Math.hypot(n[0]-start[0],n[1]-start[1])<7)return;moved=true;
+  if(pts.size===1){view.x+=n[0]-o[0];view.y+=n[1]-o[1];put()}
+  else{const z=[...pts].find(([i])=>i!==e.pointerId)[1],d=p=>Math.hypot(p[0]-z[0],p[1]-z[1])||1;zoom(d(n)/d(o),(n[0]+z[0])/2-r.left,(n[1]+z[1])/2-r.top)}
+  pts.set(e.pointerId,n)});
+for(const t of['pointerup','pointercancel'])addEventListener(t,e=>{pts.delete(e.pointerId);if(!pts.size)setTimeout(()=>moved=false,0)});
+stage.addEventListener('wheel',e=>{e.preventDefault();const r=stage.getBoundingClientRect();zoom(Math.exp(-e.deltaY*.0015),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+$('zi').onclick=()=>zoom(1.3);$('zo').onclick=()=>zoom(1/1.3);$('fit').onclick=()=>{focusId='';draw();fit()};
+$('find').oninput=e=>{const q=e.target.value.trim();hits=q?Object.values(P).filter(p=>(p.name+' '+(p.spouse||'')+' '+(p.note||'')).includes(q)).map(p=>p.id):[];draw();if(hits.length)fit(hits);else if(q)say('हे नाव सापडलं नाही');else fit()};
+const clean=p=>({name:p.name,spouse:p.spouse||'',note:p.note||'',village:p.village||'',photo:p.photo||'',kind:p.kind||'',parent:p.parent||'',order:p.order||1,split:!!p.split,check:!!p.check,home:!!p.home});
+const API='https://script.google.com/macros/s/AKfycby1db3DdaMKRhPdZ2vaJAuQVsdkieEYZyNvCvp6T_MT0fmD_6qtm6mlhIs8Jj8PLgpy/exec';
+const call=async(f,...a)=>{const r=await fetch(API,{method:'POST',credentials:'omit',body:JSON.stringify({f,a})}),d=await r.json();if(d.err)throw Error(d.err);return d.ok};
+const why=e=>say(String(e?.message||'').replace(/^.*Error: /,'')||'सेव्ह झालं नाही. इंटरनेट तपासा.');
+async function write(ops,back){ // ops: [id, नोंद किंवा null]
+  const inv=ops.map(([id])=>[id,P[id]?clean(P[id]):null]).reverse();
+  try{take(await call('savePeople',K,ops));if(!back)undo.push(inv);$('undo').disabled=!undo.length;return true}
+  catch(e){console.error(e);why(e);return false}}
+$('undo').onclick=async()=>{const u=undo.pop();if(u&&await write(u,true))say('शेवटचा बदल मागे घेतला');else if(u)undo.push(u);$('undo').disabled=!undo.length};
+const nid=()=>'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const mine=id=>admin||own.has(id);
+function edit(p,draft){
+  if(!can){say('बदल करण्यासाठी WhatsApp वर आलेली स्वतःची लिंक उघडा.');return}
+  if(p.id?!mine(p.id):!admin&&!own.has(p.parent)){say('तुम्ही फक्त स्वतःच्या कुटुंबाची माहिती बदलू शकता.');return}
+  // p.id नसेल तर नवीन नाव
+  cur=p;const v={...p,...draft};$('dt').textContent=p.id?p.name:p.up?'आधीचा पूर्वज जोडा':'नवीन नाव जोडा';
+  const no=p.id?under(p.id):new Set(),s=$('f-parent');s.replaceChildren(new Option('कोणी नाही (सर्वात वरचा पूर्वज)',''));
+  const walk=(q,d)=>{if(no.has(q.id))return;s.add(new Option('\u2003'.repeat(d)+q.name,q.id));kids(q.id).forEach(k=>walk(k,d+1))};roots().forEach(r=>walk(r,0));
+  pic=v.photo||'';showPic();for(const k of['name','spouse','note','village','kind','order','parent'])$('f-'+k).value=v[k]??'';$('f-split').checked=!!v.split;
+  s.disabled=!!p.up;$('more').hidden=!p.id;$('adds').hidden=!mine(p.parent);$('del').hidden=!admin&&!dels.has(p.id);$('del').textContent='नाव काढा';$('dlg').open||$('dlg').showModal();if(!p.id)$('f-name').focus()}
+const showPic=()=>{const u=src(pic);$('p-img').hidden=!u;if(u)$('p-img').src=u;$('p-del').hidden=!u;$('p-pick').textContent=u?'फोटो बदला':'फोटो निवडा'};
+$('p-pick').onclick=()=>$('f-photo').click();$('p-del').onclick=()=>{pic='';showPic()};
+$('f-photo').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;const st=$('p-st'),who=cur;
+  
+  st.textContent='फोटो तयार करत आहे…';$('save').disabled=true;
+  try{const m=await createImageBitmap(file),k=Math.min(m.width/7,m.height/9),w=k*7,h=k*9,c=document.createElement('canvas');c.width=238;c.height=306;
+    c.getContext('2d').drawImage(m,(m.width-w)/2,(m.height-h)*.3,w,h,0,0,238,306);
+    const u=c.toDataURL('image/jpeg',.75);if(cur===who){pic=u;showPic()}st.textContent='फोटो तयार आहे. आता "सेव्ह करा" दाबा.'}
+  catch(x){console.error(x);st.textContent='हा फोटो घेता आला नाही. JPG किंवा PNG फोटो निवडा.'}$('save').disabled=false};
+const read=()=>({name:$('f-name').value.trim(),spouse:$('f-spouse').value.trim(),note:$('f-note').value.trim(),village:$('f-village').value.trim(),photo:pic,kind:$('f-kind').value,order:+$('f-order').value||1,parent:$('f-parent').value,split:$('f-split').checked,check:false});
+$('frm').onsubmit=async e=>{e.preventDefault();if(!can)return;const v=clean({...cur,...read()});if(!v.name)return;const id=cur.id||nid(),ops=[[id,v]];if(cur.up&&P[cur.up])ops.push([cur.up,{...clean(P[cur.up]),parent:id}]);
+  $('save').disabled=true;const ok=await write(ops);$('save').disabled=false;if(ok){$('dlg').close();say('सेव्ह झालं')}};
+$('cancel').onclick=()=>$('dlg').close();
+const add=par=>edit({parent:par,order:Math.max(0,...kids(par).map(k=>k.order||0))+1});
+$('addc').onclick=()=>add(cur.id);$('adds').onclick=()=>P[cur.parent]?add(cur.parent):say('आधी वरचा पूर्वज जोडा, मग भावंडं जोडता येतील.');
+$('del').onclick=async()=>{const ks=kids(cur.id);if(ks.length&&P[cur.parent]||ks.length>1){say('या नावाखाली मुलं आहेत. आधी त्यांना दुसरीकडे जोडा किंवा काढा.');return}
+  if($('del').textContent==='नाव काढा'){$('del').textContent='नक्की काढायचं? पुन्हा दाबा';return}
+  if(await write([...ks.map(k=>[k.id,{...clean(k),parent:''}]),[cur.id,null]])){$('dlg').close();say('नाव काढलं. परत आणण्यासाठी "मागे घ्या" दाबा.')}};
+$('anc').onclick=()=>{const r=roots()[0];edit({parent:'',order:1,kind:'m',up:r&&r.id})};
+let dl=null;
+$('png').onclick=async()=>{const k=Math.min(2.5,8000/box.w,8000/box.h),c=document.createElement('canvas'),T=90;c.width=box.w*k;c.height=(box.h+T)*k;const g=c.getContext('2d');g.scale(k,k);g.fillStyle=col('--deep');g.fillRect(0,0,box.w,box.h+T);
+  await Promise.all(['400 40px "Yatra One"','700 18px Mukta','400 14px Mukta'].map(f=>document.fonts.load(f,'भामरे').catch(()=>0)));
+  g.fillStyle='#fff';g.textAlign='center';g.font='400 42px "Yatra One",Mukta';g.fillText('भामरे वंशावळ, फोफीर (बागलाण)',box.w/2,58);g.translate(0,T);const s=shapes();
+  s.leaf.forEach(([x,y,a,b,i])=>{g.fillStyle=col(i===1?'--leaf2':'--leaf');g.beginPath();g.ellipse(x,y,a,b,0,0,7);g.fill()});g.strokeStyle='#f3d9b8';g.lineCap='round';s.line.forEach(([d,w])=>{g.lineWidth=w;g.stroke(new Path2D(d))});
+  const im={};await Promise.all(Object.values(P).filter(p=>src(p.photo)).map(p=>new Promise(r=>{const m=new Image();m.onload=()=>{im[p.id]=m;r()};m.onerror=r;m.src=src(p.photo)})));
+  for(const p of Object.values(P)){const q=pos[p.id];if(!q)continue;const o=p.photo?60:0;g.fillStyle=p.kind==='f'?'#ffe9a8':'#fff';g.beginPath();g.roundRect(q.x,q.y,q.w,q.h,9);g.fill();g.fillStyle='#2a120a';g.textAlign=q.big?'center':'left';if(im[p.id])g.drawImage(im[p.id],q.x+6,q.y+6,56,72);const x=q.big?q.x+(q.w+o)/2:q.x+12+o;g.font=q.big?'700 23px Mukta':'700 18px Mukta';g.fillText(p.name,x,q.y+(q.big?34:25),q.w-20-o);g.font='400 14px Mukta';subs(p).forEach((t,i)=>g.fillText(t,x,q.y+(q.big?56:46)+20*i,q.w-20-o))}
+  c.toBlob(async b=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='bhamare-vanshaval.png';document.body.append(a);a.click();a.remove()}catch(e){console.error(e);say('फोटो सेव्ह झाला नाही')}},'image/png')};
+let M={},sig='';const rows={};
+const digits=n=>{let d=String(n||'').replace(/[०-९]/g,c=>'०१२३४५६७८९'.indexOf(c)).replace(/\D/g,'').replace(/^0+/,'');return d.length===10?'91'+d:d.length>10&&d.length<16?d:''};
+const SHORT='https://bhamarenp-sketch.github.io/vanshaval/',inv_=p=>`नमस्कार,\n*${p.name}* जी, आपल्या भामरे कुटुंबाची वंशावळ तयार करत आहोत. ही तुमची स्वतःची लिंक:\n${SHORT+'#'+(M[p.id]?.key||'').slice(0,12)}\n\nलिंक उघडल्यावर पूर्ण वंशावळ दिसेल. तुमच्या कुटुंबातील नावावर टॅप करून पती/पत्नी, सासर, मुलांची नावं आणि फोटो स्वतः भरा किंवा बदला.\n\nआपल्या पूर्ण वंशावळीमध्ये आपला भाग सविस्तर भरायचा आहे, जेणेकरून ही वंशावळ डिजिटल स्वरूपात आपल्या सर्वांच्या कामाची राहील.\n\nया लिंकने तुमच्या कुटुंबाची माहिती बदलता येते.`;
+function link(id){const{i,a}=rows[id],n=digits(i.value),ok=n&&P[id]&&M[id]?.key&&digits(M[id].n)===n;if(ok)a.href='https://wa.me/'+n+'?text='+encodeURIComponent(inv_(P[id]));else a.removeAttribute('href');const s=!!M[id]?.sent;a.classList.toggle('sent',!!ok&&s);a.textContent=ok&&s?'एडिट लिंक पुन्हा पाठवा':'एडिट लिंक पाठवा'}
+async function keep(id,v){try{take(await call('saveMobile',K,id,v))}catch(e){console.error(e);why(e)}}
+function mlist(){if(!admin)return;const o=[],w=p=>{o.push(p);kids(p.id).forEach(w)};roots().forEach(w);const g=JSON.stringify(o.map(p=>[p.id,p.name,p.parent]));
+  if(g!==sig&&!$('ml').contains(document.activeElement)){sig=g;$('ml').replaceChildren(...o.map(p=>{const d=document.createElement('div'),b=document.createElement('b'),t=document.createElement('small'),i=document.createElement('input'),a=document.createElement('a');
+    b.textContent=p.name;t.textContent=P[p.parent]?P[p.parent].name+' यांच्या शाखेत':'मूळ पूर्वज';i.type='tel';i.id='m-'+p.id;i.placeholder='10 अंकी मोबाईल नंबर';i.maxLength=20;i.setAttribute('aria-label',p.name+' मोबाईल नंबर');i.value=M[p.id]?.n||'';
+    a.className='btn';a.target='_blank';a.rel='noopener';rows[p.id]={d,i,a};i.oninput=()=>link(p.id);i.onchange=()=>{const n=i.value.trim();if(n&&!digits(n))say('नंबर 10 अंकी आहे का ते तपासा');keep(p.id,{n:digits(n)?n:''})};a.onclick=()=>{if(a.href)setTimeout(()=>keep(p.id,{sent:true}),300)};
+    d.append(b,t,i,a);link(p.id);return d}));filt()}}
+const filt=()=>{const q=$('mq').value.trim();for(const id in rows)rows[id].d.hidden=!!q&&!(P[id]?.name||'').includes(q)};$('mq').oninput=filt;$('ml').addEventListener('focusout',()=>setTimeout(mlist,0));
+$('mob').onclick=()=>$('ms').scrollIntoView({behavior:'smooth'});
+let lastW=stage.clientWidth;const ro=new ResizeObserver(()=>{if(stage.clientWidth!==lastW){lastW=stage.clientWidth;fit()}});ro.observe(stage);
+function got(list){P={};list.forEach(([id,d])=>P[id]={...d,id,name:String(d.name||'')});loaded=true;
+  if(first&&list.length&&stage.clientWidth<600){const h=Object.values(P).find(p=>p.home);if(h)focusId=h.id}
+  if(focusId&&!P[focusId])focusId='';draw();mlist();if(first&&list.length){first=false;fit()}}
+function take(d){admin=d.admin;own=new Set(d.can);dels=new Set(d.del);base=d.base;can=admin||own.size>0;document.body.classList.toggle('ed',can);document.body.classList.toggle('ad',admin);M=d.mob||{};
+  const me=d.people.find(p=>p.id===d.me);$('how').textContent=me?me.name+': तुमच्या कुटुंबातील नावावर टॅप करून माहिती बदला.':admin?'बदल करण्यासाठी नावावर टॅप करा.':'बोटांनी मोठं करून पाहा.';
+  got(d.people.map(p=>[p.id,{...p,home:d.me?p.id===d.me:p.home}]));if(admin){$('grp').href='https://wa.me/?text='+encodeURIComponent('नमस्कार,\nआपल्या भामरे कुटुंबाची पूर्ण वंशावळ इथे पाहा:\n'+SHORT);for(const id in rows){if(rows[id].i!==document.activeElement)rows[id].i.value=M[id]?.n||'';link(id)}}}
+const load=async()=>{try{take(await call('load',K))}catch(e){console.error(e);if(!loaded)$('msg').textContent='वंशावळ उघडता आली नाही. पान पुन्हा उघडून पाहा.'}};
+try{K=K||localStorage.getItem('vk')||''}catch(e){}
+$('kf').onsubmit=async e=>{e.preventDefault();const old=K;K=$('kc').value.trim();await load();if(!can){K=old;say('कोड बरोबर नाही');return}try{localStorage.setItem('vk',K)}catch(e){}scrollTo(0,0)};
+$('png').hidden=false;const h=location.hash.slice(1);if(/^[0-9a-f]{12}$/.test(h))K=h;load();addEventListener('hashchange',()=>location.reload());
+let seen=Date.now();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('dlg').open&&Date.now()-seen>60000){seen=Date.now();load()}});
+}
+</script></body></html>
