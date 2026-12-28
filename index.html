@@ -31,7 +31,7 @@ body:not(.ad) .ao,body:not(.ed) .eo{display:none!important}
 #world{position:absolute;left:0;top:0;transform-origin:0 0}#world svg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
 .card{position:absolute;background:#fff;color:var(--ink);text-align:left;padding:5px 12px;border-radius:9px;line-height:1.3;box-shadow:0 4px 0 #0004;min-height:0;overflow:hidden}
 .card b{display:block;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.card span{display:block;font-size:14px;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.card img{position:absolute;left:6px;top:6px;width:56px;height:72px;object-fit:cover;border-radius:5px;background:#d9c9c0}.card.ph{padding-left:72px}
+.card img{position:absolute;left:6px;top:6px;width:56px;height:72px;object-fit:cover;border-radius:5px;background:#d9c9c0}.card.ph{padding-left:72px}.card.p2{padding-top:82px}.card.p2 i{position:absolute;top:6px;width:56px;height:72px;border-radius:5px;background:#e6dcd7}
 .card.f{background:#ffe9a8}.card.big{text-align:center}.card.big b{font:700 23px/1.45 Mukta}
 .card.hit{outline:5px solid var(--hal)}
 #zoom{position:absolute;right:12px;bottom:12px;display:flex;gap:6px}#zoom button{min-width:44px;background:#fff;color:var(--ink);font-weight:700}
@@ -62,8 +62,9 @@ dialog .c{display:flex;align-items:center;gap:10px;min-height:44px;margin:0}dial
 </style>
 <dialog id="dlg" aria-labelledby="dt"><form id="frm"><h2 id="dt"></h2>
 <label>नाव<input id="f-name" required maxlength="60" autocomplete="off"></label>
-<div class="pic"><img id="p-img" alt="" hidden><div><b>पासपोर्ट फोटो</b><p class="eo" id="p-st">चेहरा मधोमध असलेला फोटो निवडा.</p><div class="row eo"><button type="button" id="p-pick">फोटो निवडा</button><button type="button" id="p-del">फोटो काढा</button></div><input type="file" id="f-photo" accept="image/*" hidden></div></div>
+<div class="pic"><img id="p-img" alt="" hidden><div><b>स्वतःचा पासपोर्ट फोटो</b><p class="eo" id="p-st">चेहरा मधोमध असलेला फोटो निवडा.</p><div class="row eo"><button type="button" id="p-pick">फोटो निवडा</button><button type="button" id="p-del">फोटो काढा</button></div><input type="file" id="f-photo" accept="image/*" hidden></div></div>
 <label>पती / पत्नीचं नाव<input id="f-spouse" maxlength="60" autocomplete="off"></label>
+<div class="pic"><img id="p-img2" alt="" hidden><div><b>पती / पत्नीचा पासपोर्ट फोटो</b><p class="eo" id="p-st2">चेहरा मधोमध असलेला फोटो निवडा.</p><div class="row eo"><button type="button" id="p-pick2">फोटो निवडा</button><button type="button" id="p-del2">फोटो काढा</button></div><input type="file" id="f-photo2" accept="image/*" hidden></div></div>
 <label>सासरवाडीचं / सासरचं गाव<input id="f-village" maxlength="60" autocomplete="off"></label>
 <label>इतर माहिती (टीप)<input id="f-note" maxlength="80" autocomplete="off"></label>
 <div class="two"><label>नातं<select id="f-kind"><option value="">माहीत नाही</option><option value="m">मुलगा</option><option value="f">मुलगी</option></select></label><label class="eo">भावंडांतील क्रम<input id="f-order" type="number" min="1" max="50"></label></div>
@@ -75,14 +76,14 @@ dialog .c{display:flex;align-items:center;gap:10px;min-height:44px;margin:0}dial
 <script>
 {
 const $=i=>document.getElementById(i),stage=$('stage'),world=$('world'),NS='http://www.w3.org/2000/svg';
-let K='',admin=false,own=new Set(),dels=new Set(),base='',can=false,live=false,assets=null,pic='',P={},pos={},box={w:1,h:1},view={x:0,y:0,s:1},db=null,cur=null,undo=[],first=true,focusId='',hits=[],loaded=false,timer;
+let K='',admin=false,own=new Set(),dels=new Set(),base='',can=false,live=false,assets=null,pic=['',''],P={},pos={},box={w:1,h:1},view={x:0,y:0,s:1},db=null,cur=null,undo=[],first=true,focusId='',hits=[],loaded=false,timer;
 const say=t=>{($('dlg').open?$('dlg'):document.body).append($('toast'));$('toast').textContent=t;clearTimeout(timer);timer=setTimeout(()=>$('toast').textContent='',3500)};
 const kids=id=>Object.values(P).filter(p=>(p.parent||'')===id).sort((a,b)=>(a.order||0)-(b.order||0)||a.name.localeCompare(b.name));
 const roots=()=>Object.values(P).filter(p=>!p.parent||!P[p.parent]).sort((a,b)=>(a.order||0)-(b.order||0));
 const under=(id,s=new Set())=>{if(s.has(id))return s;s.add(id);kids(id).forEach(k=>under(k.id,s));return s};
 const wide=p=>!!p.split||kids(p.id).some(wide);
 const subs=p=>[p.spouse&&(p.kind==='f'?'पती: ':p.kind==='m'?'पत्नी: ':'जोडीदार: ')+p.spouse,p.village&&(p.kind==='f'?'सासर: ':'सासरवाडी: ')+p.village,p.note].filter(Boolean);
-const tall=(p,b)=>Math.max(b+20*subs(p).length,p.photo?84:0),src=i=>/^data:image\/jpeg;base64,[\w+\/=]+$/.test(i||'')?i:'';
+const tall=(p,b)=>p.photo2?b+20*subs(p).length+76:Math.max(b+20*subs(p).length,p.photo?84:0),src=i=>/^data:image\/jpeg;base64,[\w+\/=]+$/.test(i||'')?i:'';
 function layout(){
   pos={};const W=232,IN=28;
   const list=(p,x,y)=>{const h=tall(p,40);pos[p.id]={x,y,w:W,h};let b=y+h,r=x+W;for(const k of kids(p.id)){const q=list(k,x+IN,b+14);b=q.b;r=Math.max(r,q.r)}return{b,r}};
@@ -115,7 +116,8 @@ function draw(){
   const order=[],walk=p=>{order.push(p);kids(p.id).forEach(walk)};roots().forEach(walk);
   for(const p of order){const q=pos[p.id],b=document.createElement('button');b.className='card'+(q.big?' big':'')+(p.kind==='f'?' f':'')+(hits.includes(p.id)?' hit':'');
     b.style.cssText=`left:${q.x}px;top:${q.y}px;width:${q.w}px;height:${q.h}px`;const n=document.createElement('b');n.textContent=p.name;b.append(n);
-    if(src(p.photo)){b.classList.add('ph');const m=new Image();m.alt='';m.draggable=false;m.src=src(p.photo);m.onerror=()=>m.style.opacity=0;b.append(m)}
+    const two=!!p.photo2,x0=two&&q.big?(q.w-118)/2:6;if(two)b.classList.add('p2');else if(src(p.photo))b.classList.add('ph');
+    [p.photo,p.photo2].forEach((f,i)=>{if(!src(f)){if(two&&!i){const e=document.createElement('i');e.style.left=x0+'px';b.append(e)}return}const m=new Image();m.alt='';m.draggable=false;m.style.left=x0+62*i+'px';m.src=src(f);m.onerror=()=>m.style.opacity=0;b.append(m)});
     subs(p).forEach(t=>{const e=document.createElement('span');e.textContent=t;b.append(e)});
     b.onclick=()=>{if(!moved)edit(p)};b.onfocus=()=>{stage.scrollLeft=stage.scrollTop=0};world.append(b)}
   let top=roots()[0];while(top&&kids(top.id).length===1)top=kids(top.id)[0];const br=top?kids(top.id).flatMap(p=>[p,...(p.split?kids(p.id):[])]):[];
@@ -142,7 +144,7 @@ for(const t of['pointerup','pointercancel'])addEventListener(t,e=>{pts.delete(e.
 stage.addEventListener('wheel',e=>{e.preventDefault();const r=stage.getBoundingClientRect();zoom(Math.exp(-e.deltaY*.0015),e.clientX-r.left,e.clientY-r.top)},{passive:false});
 $('zi').onclick=()=>zoom(1.3);$('zo').onclick=()=>zoom(1/1.3);$('fit').onclick=()=>{focusId='';draw();fit()};
 $('find').oninput=e=>{const q=e.target.value.trim();hits=q?Object.values(P).filter(p=>(p.name+' '+(p.spouse||'')+' '+(p.note||'')).includes(q)).map(p=>p.id):[];draw();if(hits.length)fit(hits);else if(q)say('हे नाव सापडलं नाही');else fit()};
-const clean=p=>({name:p.name,spouse:p.spouse||'',note:p.note||'',village:p.village||'',photo:p.photo||'',kind:p.kind||'',parent:p.parent||'',order:p.order||1,split:!!p.split,check:!!p.check,home:!!p.home});
+const clean=p=>({name:p.name,spouse:p.spouse||'',note:p.note||'',village:p.village||'',photo:p.photo||'',photo2:p.photo2||'',kind:p.kind||'',parent:p.parent||'',order:p.order||1,split:!!p.split,check:!!p.check,home:!!p.home});
 const API='https://script.google.com/macros/s/AKfycby1db3DdaMKRhPdZ2vaJAuQVsdkieEYZyNvCvp6T_MT0fmD_6qtm6mlhIs8Jj8PLgpy/exec';
 const call=async(f,...a)=>{const r=await fetch(API,{method:'POST',credentials:'omit',body:JSON.stringify({f,a})}),d=await r.json();if(d.err)throw Error(d.err);return d.ok};
 const why=e=>say(String(e?.message||'').replace(/^.*Error: /,'')||'सेव्ह झालं नाही. इंटरनेट तपासा.');
@@ -160,18 +162,18 @@ function edit(p,draft){
   cur=p;const v={...p,...draft};$('dt').textContent=p.id?p.name:p.up?'आधीचा पूर्वज जोडा':'नवीन नाव जोडा';
   const no=p.id?under(p.id):new Set(),s=$('f-parent');s.replaceChildren(new Option('कोणी नाही (सर्वात वरचा पूर्वज)',''));
   const walk=(q,d)=>{if(no.has(q.id))return;s.add(new Option('\u2003'.repeat(d)+q.name,q.id));kids(q.id).forEach(k=>walk(k,d+1))};roots().forEach(r=>walk(r,0));
-  pic=v.photo||'';showPic();for(const k of['name','spouse','note','village','kind','order','parent'])$('f-'+k).value=v[k]??'';$('f-split').checked=!!v.split;
+  pic=[v.photo||'',v.photo2||''];showPic();for(const s of['','2'])$('p-st'+s).textContent='चेहरा मधोमध असलेला फोटो निवडा.';for(const k of['name','spouse','note','village','kind','order','parent'])$('f-'+k).value=v[k]??'';$('f-split').checked=!!v.split;
   s.disabled=!!p.up;$('more').hidden=!p.id;$('adds').hidden=!mine(p.parent);$('del').hidden=!admin&&!dels.has(p.id);$('del').textContent='नाव काढा';$('dlg').open||$('dlg').showModal();if(!p.id)$('f-name').focus()}
-const showPic=()=>{const u=src(pic);$('p-img').hidden=!u;if(u)$('p-img').src=u;$('p-del').hidden=!u;$('p-pick').textContent=u?'फोटो बदला':'फोटो निवडा'};
-$('p-pick').onclick=()=>$('f-photo').click();$('p-del').onclick=()=>{pic='';showPic()};
-$('f-photo').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;const st=$('p-st'),who=cur;
+const showPic=()=>['','2'].forEach((s,i)=>{const u=src(pic[i]);$('p-img'+s).hidden=!u;if(u)$('p-img'+s).src=u;$('p-del'+s).hidden=!u;$('p-pick'+s).textContent=u?'फोटो बदला':'फोटो निवडा'});
+['','2'].forEach((s,i)=>{$('p-pick'+s).onclick=()=>$('f-photo'+s).click();$('p-del'+s).onclick=()=>{pic[i]='';showPic()}});
+['','2'].forEach((s,i)=>$('f-photo'+s).onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;const st=$('p-st'+s),who=cur;
   
   st.textContent='फोटो तयार करत आहे…';$('save').disabled=true;
   try{const m=await createImageBitmap(file),k=Math.min(m.width/7,m.height/9),w=k*7,h=k*9,c=document.createElement('canvas');c.width=238;c.height=306;
     c.getContext('2d').drawImage(m,(m.width-w)/2,(m.height-h)*.3,w,h,0,0,238,306);
-    const u=c.toDataURL('image/jpeg',.75);if(cur===who){pic=u;showPic()}st.textContent='फोटो तयार आहे. आता "सेव्ह करा" दाबा.'}
-  catch(x){console.error(x);st.textContent='हा फोटो घेता आला नाही. JPG किंवा PNG फोटो निवडा.'}$('save').disabled=false};
-const read=()=>({name:$('f-name').value.trim(),spouse:$('f-spouse').value.trim(),note:$('f-note').value.trim(),village:$('f-village').value.trim(),photo:pic,kind:$('f-kind').value,order:+$('f-order').value||1,parent:$('f-parent').value,split:$('f-split').checked,check:false});
+    const u=c.toDataURL('image/jpeg',.75);if(cur===who){pic[i]=u;showPic()}st.textContent='फोटो तयार आहे. आता "सेव्ह करा" दाबा.'}
+  catch(x){console.error(x);st.textContent='हा फोटो घेता आला नाही. JPG किंवा PNG फोटो निवडा.'}$('save').disabled=false});
+const read=()=>({name:$('f-name').value.trim(),spouse:$('f-spouse').value.trim(),note:$('f-note').value.trim(),village:$('f-village').value.trim(),photo:pic[0],photo2:pic[1],kind:$('f-kind').value,order:+$('f-order').value||1,parent:$('f-parent').value,split:$('f-split').checked,check:false});
 $('frm').onsubmit=async e=>{e.preventDefault();if(!can)return;const v=clean({...cur,...read()});if(!v.name)return;const id=cur.id||nid(),ops=[[id,v]];if(cur.up&&P[cur.up])ops.push([cur.up,{...clean(P[cur.up]),parent:id}]);
   $('save').disabled=true;const ok=await write(ops);$('save').disabled=false;if(ok){$('dlg').close();say('सेव्ह झालं')}};
 $('cancel').onclick=()=>$('dlg').close();
@@ -186,8 +188,8 @@ $('png').onclick=async()=>{const k=Math.min(2.5,8000/box.w,8000/box.h),c=documen
   await Promise.all(['400 40px "Yatra One"','700 18px Mukta','400 14px Mukta'].map(f=>document.fonts.load(f,'भामरे').catch(()=>0)));
   g.fillStyle='#fff';g.textAlign='center';g.font='400 42px "Yatra One",Mukta';g.fillText('भामरे वंशावळ, फोफीर (बागलाण)',box.w/2,58);g.translate(0,T);const s=shapes();
   s.leaf.forEach(([x,y,a,b,i])=>{g.fillStyle=col(i===1?'--leaf2':'--leaf');g.beginPath();g.ellipse(x,y,a,b,0,0,7);g.fill()});g.strokeStyle='#f3d9b8';g.lineCap='round';s.line.forEach(([d,w])=>{g.lineWidth=w;g.stroke(new Path2D(d))});
-  const im={};await Promise.all(Object.values(P).filter(p=>src(p.photo)).map(p=>new Promise(r=>{const m=new Image();m.onload=()=>{im[p.id]=m;r()};m.onerror=r;m.src=src(p.photo)})));
-  for(const p of Object.values(P)){const q=pos[p.id];if(!q)continue;const o=p.photo?60:0;g.fillStyle=p.kind==='f'?'#ffe9a8':'#fff';g.beginPath();g.roundRect(q.x,q.y,q.w,q.h,9);g.fill();g.fillStyle='#2a120a';g.textAlign=q.big?'center':'left';if(im[p.id])g.drawImage(im[p.id],q.x+6,q.y+6,56,72);const x=q.big?q.x+(q.w+o)/2:q.x+12+o;g.font=q.big?'700 23px Mukta':'700 18px Mukta';g.fillText(p.name,x,q.y+(q.big?34:25),q.w-20-o);g.font='400 14px Mukta';subs(p).forEach((t,i)=>g.fillText(t,x,q.y+(q.big?56:46)+20*i,q.w-20-o))}
+  const im={};await Promise.all(Object.values(P).flatMap(p=>[[p.id,p.photo],[p.id+'/2',p.photo2]]).filter(a=>src(a[1])).map(([k,f])=>new Promise(r=>{const m=new Image();m.onload=()=>{im[k]=m;r()};m.onerror=r;m.src=src(f)})));
+  for(const p of Object.values(P)){const q=pos[p.id];if(!q)continue;const two=!!p.photo2,o=p.photo&&!two?60:0,D=two?76:0,X=q.x+(two&&q.big?(q.w-118)/2:6);g.fillStyle=p.kind==='f'?'#ffe9a8':'#fff';g.beginPath();g.roundRect(q.x,q.y,q.w,q.h,9);g.fill();g.fillStyle='#2a120a';g.textAlign=q.big?'center':'left';if(im[p.id])g.drawImage(im[p.id],X,q.y+6,56,72);if(im[p.id+'/2'])g.drawImage(im[p.id+'/2'],X+62,q.y+6,56,72);const x=q.big?q.x+(q.w+o)/2:q.x+12+o;g.font=q.big?'700 23px Mukta':'700 18px Mukta';g.fillText(p.name,x,q.y+D+(q.big?34:25),q.w-20-o);g.font='400 14px Mukta';subs(p).forEach((t,i)=>g.fillText(t,x,q.y+D+(q.big?56:46)+20*i,q.w-20-o))}
   c.toBlob(async b=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='bhamare-vanshaval.png';document.body.append(a);a.click();a.remove()}catch(e){console.error(e);say('फोटो सेव्ह झाला नाही')}},'image/png')};
 let M={},sig='';const rows={};
 const digits=n=>{let d=String(n||'').replace(/[०-९]/g,c=>'०१२३४५६७८९'.indexOf(c)).replace(/\D/g,'').replace(/^0+/,'');return d.length===10?'91'+d:d.length>10&&d.length<16?d:''};
