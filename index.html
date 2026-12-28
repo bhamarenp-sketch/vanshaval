@@ -26,6 +26,8 @@ body:not(.ad) .ao,body:not(.ed) .eo{display:none!important}
 <header class="in"><h1>भामरे वंशावळ</h1><p>फोफीर, ता. बागलाण (सटाणा), जि. नाशिक. <span id="how"></span></p>
 <div class="bar"><input id="find" type="search" placeholder="नाव शोधा" aria-label="नाव शोधा"><button id="anc" class="go ao">आधीचा पूर्वज जोडा</button><button id="undo" class="eo" disabled>मागे घ्या</button><button id="mob" class="ao">मोबाईल नंबर</button><button id="png" hidden>फोटो सेव्ह करा</button></div>
 <nav class="chips" id="chips" aria-label="शाखा"></nav></header>
+<style>#bd{padding-bottom:12px}#bd>div{background:#fff;color:var(--ink);border-radius:9px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:8px}#bd b{flex:1 1 200px}#bd a{background:var(--hal)}#bd p{margin:0}</style>
+<section class="in" id="bd" aria-label="वाढदिवस" hidden></section>
 <style>
 #stage{position:relative;height:clamp(440px,74vh,900px);overflow:hidden;background:var(--deep);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 #world{position:absolute;left:0;top:0;transform-origin:0 0}#world svg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
@@ -211,9 +213,19 @@ function mlist(){if(!admin)return;const o=[],w=p=>{o.push(p);kids(p.id).forEach(
 const filt=()=>{const q=$('mq').value.trim();for(const id in rows)rows[id].d.hidden=!!q&&!(P[id]?.name||'').includes(q)};$('mq').oninput=filt;$('ml').addEventListener('focusout',()=>setTimeout(mlist,0));
 $('mob').onclick=()=>$('ms').scrollIntoView({behavior:'smooth'});
 let lastW=stage.clientWidth;const ro=new ResizeObserver(()=>{if(stage.clientWidth!==lastW){lastW=stage.clientWidth;fit()}});ro.observe(stage);
+function bday(){ // आजचे आणि पुढच्या ७ दिवसांतले वाढदिवस; नावापुढे कै. / स्व. असेल तर नाही
+  const gone=n=>/^\s*(कै|स्व)[.\s]/.test(n||''),all=[];
+  for(const p of Object.values(P)){if(p.dob&&!gone(p.name))all.push([p.name,p.dob]);
+    if(p.dob2&&p.spouse&&!gone(p.spouse))all.push([p.spouse+' ('+p.name+' यांच'+(p.kind==='f'?'े पती':p.kind==='m'?'्या पत्नी':'े जोडीदार')+')',p.dob2,p.spouse])}
+  const on=k=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+k);const y=d.getFullYear(),x=n=>String(n).padStart(2,'0'),s=x(d.getDate())+'/'+x(d.getMonth()+1),leap=new Date(y,1,29).getMonth()===1;
+    return all.filter(a=>a[1].length===10&&(a[1].slice(0,5)===s||s==='28/02'&&!leap&&a[1].slice(0,5)==='29/02')).map(a=>({n:a[0],to:a[2]||a[0],age:y-a[1].slice(6),s}))};
+  const out=on(0).map(a=>{const d=document.createElement('div'),b=document.createElement('b'),l=document.createElement('a');b.textContent='आज वाढदिवस: '+a.n+(a.age>0?', '+a.age+' वर्षे':'');l.className='btn';l.target='_blank';l.rel='noopener';l.textContent='ग्रुपवर शुभेच्छा पाठवा';
+    l.href='https://wa.me/?text='+encodeURIComponent(`आज *${a.n}* यांचा वाढदिवस आहे.\n\n*${a.to}* जी, संपूर्ण भामरे परिवाराकडून तुम्हाला वाढदिवसाच्या हार्दिक शुभेच्छा! तुम्हाला उत्तम आरोग्य, आनंद आणि दीर्घायुष्य लाभो.`);d.append(b,l);return d});
+  const nx=[1,2,3,4,5,6,7].flatMap(on);if(nx.length){const e=document.createElement('p');e.textContent='पुढचे वाढदिवस: '+nx.map(a=>a.n+' '+a.s).join(', ');out.push(e)}
+  $('bd').replaceChildren(...out);$('bd').hidden=!out.length}
 function got(list){P={};list.forEach(([id,d])=>P[id]={...d,id,name:String(d.name||'')});loaded=true;
   if(first&&list.length&&stage.clientWidth<600){const h=Object.values(P).find(p=>p.home);if(h)focusId=h.id}
-  if(focusId&&!P[focusId])focusId='';draw();mlist();if(first&&list.length){first=false;fit()}}
+  if(focusId&&!P[focusId])focusId='';draw();mlist();bday();if(first&&list.length){first=false;fit()}}
 function take(d){admin=d.admin;own=new Set(d.can);dels=new Set(d.del);base=d.base;can=admin||own.size>0;document.body.classList.toggle('ed',can);document.body.classList.toggle('ad',admin);M=d.mob||{};
   const me=d.people.find(p=>p.id===d.me);$('how').textContent=me?me.name+': तुमच्या कुटुंबातील नावावर टॅप करून माहिती बदला.':admin?'बदल करण्यासाठी नावावर टॅप करा.':'बोटांनी मोठं करून पाहा.';
   got(d.people.map(p=>[p.id,{...p,home:d.me?p.id===d.me:p.home}]));if(admin){$('grp').href='https://wa.me/?text='+encodeURIComponent('नमस्कार,\nआपल्या भामरे कुटुंबाची पूर्ण वंशावळ इथे पाहा:\n'+SHORT);for(const id in rows){if(rows[id].i!==document.activeElement)rows[id].i.value=M[id]?.n||'';link(id)}}}
